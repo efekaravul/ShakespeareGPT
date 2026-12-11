@@ -1,0 +1,41 @@
+# Trains ShakespeareGPT on a free GitHub-hosted CPU runner, so no local hardware is used.
+# Ücretsiz GitHub sunucusunda (CPU) ShakespeareGPT'yi eğitir; yerel bilgisayar kullanılmaz.
+name: Train ShakespeareGPT
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_iters:
+        description: "Training iterations / Eğitim iterasyonu"
+        default: "5000"
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      # CPU-friendly configuration (~3.2M parameters) / CPU dostu konfigürasyon (~3.2M parametre)
+      EMBEDDING_DIM: "256"
+      NUM_HEADS: "4"
+      NUM_LAYERS: "4"
+      BLOCK_SIZE: "128"
+      BATCH_SIZE: "32"
+      LEARNING_RATE: "1e-3"
+      MAX_ITERS: ${{ github.event.inputs.max_iters }}
+      EVAL_INTERVAL: "500"
+      EVAL_ITERS: "50"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install CPU-only PyTorch
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Train
+        run: python -u train.py 2>&1 | tee checkpoints_train_log.txt
+      - name: Collect outputs
+        run: mv checkpoints_train_log.txt checkpoints/train_log.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shakespeare-gpt-checkpoint
+          path: checkpoints/
