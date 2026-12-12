@@ -7,7 +7,7 @@ from dataset import CharacterTokenizer, read_text
 
 def load_model(checkpoint_path: str = "checkpoints/model.pt"):
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
+    checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=True)
     config = checkpoint["config"]
 
     # The tokenizer is rebuilt from the same text, so ids match training.

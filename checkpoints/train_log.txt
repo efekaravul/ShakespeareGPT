@@ -1,0 +1,95 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+Vocab size: 65
+Train size: 1,003,854
+Test size: 111,540
+Device: cpu | config: {'vocab_size': 65, 'embedding_dim': 256, 'num_heads': 4, 'num_layers': 4, 'block_size': 128, 'dropout': 0.1} | batch 32 | iters 5000
+Total parameters: 3,225,665
+Iter     0 | train 4.1715 | test 4.1686 | lr 1.00e-05 | 22s
+Iter   500 | train 1.7712 | test 1.8910 | lr 1.00e-03 | 403s
+ROMEO: sir, than pet with the with Edwas
+I have the doe tolder father will good were peace,
+Whomore in the for you some.
+
+LUCIO:
+
+Prear:
+Which his morike pring is to the but I lover and
+The fathere for sispi
+------------------------------------------------------------
+Iter  1000 | train 1.5264 | test 1.7167 | lr 1.00e-03 | 782s
+ROMEO: your valous, bear decenge and soler brother, and so:
+What is is perpope to free of a postager, that thou love,
+Who your beliest tongues, well he with be pasone.
+
+First Senator:
+Marcy that all very be 
+------------------------------------------------------------
+Iter  1500 | train 1.4196 | test 1.6332 | lr 1.00e-03 | 1162s
+ROMEO: i' the gentle the hear a strive fellows,
+To speak, my lord! Welcome, broke, the but such death,
+Uncle dead, the dropher want is to such all the with the just the crown.
+
+JULIET:
+But, by the of knowles
+------------------------------------------------------------
+Iter  2000 | train 1.3527 | test 1.5589 | lr 1.00e-03 | 1542s
+ROMEO: be young and this king,
+The motherated with a life and heart,
+And his night of his oath bleast, I hearding
+His father to thee of strew the death of yours,
+And request frame the state of him is still o
+------------------------------------------------------------
+Iter  2500 | train 1.3014 | test 1.5296 | lr 1.00e-03 | 1921s
+ROMEO: yet you well, give me seem you the sorrow:
+The nurse of my heart lands.
+
+SOMERSET:
+At manners such hastings that proceed to contents;
+I see her resemble that fortunes, as the body,
+That he hath before
+------------------------------------------------------------
+Iter  3000 | train 1.2762 | test 1.5154 | lr 1.00e-03 | 2301s
+ROMEO: Then, are to my learness.
+
+QUEEN MARGARET:
+For thou hast power'd with Mowbray women,
+Like a begin in look and thy purchase stower, as it
+cared me bows. Farewell, care catching to swooth,
+I had a case,
+------------------------------------------------------------
+Iter  3500 | train 1.2439 | test 1.5094 | lr 1.00e-03 | 2680s
+ROMEO: the prince of the better: I must have
+His master shown with his blood, of his value,
+The time hath hold in a better hobes,
+Thou feel the ways for thy word: if thou be
+Tarquidest and thou find all thy 
+------------------------------------------------------------
+Iter  4000 | train 1.2231 | test 1.5051 | lr 1.00e-03 | 3060s
+ROMEO: she shall curst came to set upon my lord,
+When he had remedy.
+
+CLARENCE:
+Hence shall not so, that not like to conceal me.
+
+GLOUCESTER:
+Think Sir, Thomas Margaret you instant,
+That you come to see him 
+------------------------------------------------------------
+Iter  4500 | train 1.1946 | test 1.4969 | lr 1.00e-03 | 3440s
+ROMEO: sir, 'tis no man it, Lord Hastings:
+That for the son we must love me,
+Who should not, with his sword's what Valentine did I tall;
+Let me was prepared from his gracious piece of lustly
+By earshire to t
+------------------------------------------------------------
+Iter  4999 | train 1.1751 | test 1.5025 | lr 1.00e-03 | 3819s
+ROMEO: what minded, the hasty place with the time
+Shall rest they three beasts at the higher's banished,
+Your armours in the tribunes; nay, if he had lived,
+Show'd by shown be the best blood of it for you,
+A
+------------------------------------------------------------
+Total Time: 3821s
+Final test loss: 1.5025
+Model saved in checkpoints/model.pt

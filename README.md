@@ -34,11 +34,61 @@ böylece tek bir ileri geçiş aynı anda `block_size` tane sonraki-karakter tah
 çapraz entropi kaybı hepsinin ortalamasıdır. Eğitilmemiş başlangıçta kayıp yaklaşık
 `ln(65) ≈ 4,17`'dir (65 karakter üzerinde düzgün dağılımlı tahmin).
 
+## 📊 Results / Sonuçlar
+
+**🇬🇧** Trained on a free GitHub Actions CPU runner (4 vCPU) in **64 minutes**, using a smaller
+CPU-friendly configuration of the same architecture: 256-dim embeddings, 4 heads, 4 layers,
+128-character context, batch 32, AdamW at `1e-3`, 5,000 iterations, **3.23M parameters**.
+The course configuration (384-dim, 6 layers, 256 context, ~10.8M parameters) is still the
+default in `train.py` and needs a GPU.
+
+**🇹🇷** Aynı mimarinin CPU dostu küçük bir konfigürasyonuyla, ücretsiz GitHub Actions CPU
+sunucusunda (4 vCPU) **64 dakikada** eğitildi: 256 boyutlu embedding, 4 baş, 4 katman,
+128 karakterlik bağlam, batch 32, `1e-3` ile AdamW, 5.000 iterasyon, **3,23M parametre**.
+Ders konfigürasyonu (384 boyut, 6 katman, 256 bağlam, ~10,8M parametre) `train.py`'de hâlâ
+varsayılandır ve GPU gerektirir.
+
+| Iteration / İterasyon | Train loss / Eğitim kaybı | Test loss / Test kaybı |
+| ---: | ---: | ---: |
+| 0 | 4.172 | 4.169 |
+| 1,000 | 1.526 | 1.717 |
+| 2,000 | 1.353 | 1.559 |
+| 3,000 | 1.276 | 1.515 |
+| 4,500 | 1.195 | **1.497** |
+| 4,999 | 1.175 | 1.503 |
+
+**🇬🇧** Test loss falls from `ln(65) ≈ 4.17` (uniform guessing) to **1.50**. It stops improving
+after ~4,000 iterations while train loss keeps falling, so the gap (1.18 vs 1.50) shows the model
+starting to overfit; more iterations would not help without more regularization or data.
+
+**🇹🇷** Test kaybı `ln(65) ≈ 4,17`'den (rastgele tahmin) **1,50**'ye iner. ~4.000. iterasyondan
+sonra test kaybı iyileşmeyi bırakırken eğitim kaybı düşmeye devam eder; aradaki fark
+(1,18 / 1,50) modelin ezberlemeye başladığını gösterir. Daha fazla düzenlileştirme ya da veri
+olmadan daha uzun eğitim fayda sağlamaz.
+
+Sample output (prompt `ROMEO:`, temperature 0.8) / Örnek çıktı:
+
+```text
+ROMEO:
+Pray you, go alone, my lord, mine own counterr'd;
+And make him the like scarce too much minded at life,
+My mother; yet then be well they love to grant;
+And look thee, to little faithful friends with all.
+```
+
+**🇬🇧** The model has learned the play format (speaker names in capitals, line breaks, verse
+rhythm, archaic words), but not meaning — expected from a 3M-parameter character model.
+Full log: `checkpoints/train_log.txt`, more samples: `checkpoints/samples.txt`.
+
+**🇹🇷** Model oyun formatını (büyük harfli konuşmacı adları, satır yapısı, şiir ritmi, eski
+kelimeler) öğrenmiş, ama anlamı öğrenmemiştir; 3M parametreli bir karakter modeli için
+beklenen budur. Tam log: `checkpoints/train_log.txt`, diğer örnekler: `checkpoints/samples.txt`.
+
 ## 🚀 Usage / Kullanım
 
 ```bash
 pip install -r requirements.txt
-python generate.py          # chat with the trained checkpoint / eğitilmiş modelle konuş
+python generate.py          # chat with the trained checkpoint (checkpoints/model.pt) / eğitilmiş modelle konuş
 python train.py             # full course config, GPU recommended / tam ders konfigürasyonu, GPU önerilir
 ```
 
